@@ -55,6 +55,9 @@ def run():
     subprocess.run([sys.executable, str(verify), "--version", version, "--committed", "--archive", str(destination / asset)], cwd=source, check=True)
     ready, reason = nexus_target(os.environ["GITHUB_EVENT_NAME"], os.environ.get("PUBLISH_NEXUS") == "true", os.environ.get("NEXUS_FILE_GROUP_ID", ""), os.environ.get("NEXUSMODS_API_KEY", ""))
     notes = release_notes.nexus(version, source)
+    description = release_notes.nexus_description(version, source)
+    if "\n" in description:
+        raise ValueError("invalid multiline Nexus description")
     mod_id = ""
     file_id = os.environ.get("NEXUS_FILE_GROUP_ID", "")
     key = os.environ.get("NEXUSMODS_API_KEY", "")
@@ -69,7 +72,7 @@ def run():
         mod_id = identity["uid"]
         lookup = f"confirmed: file group {identity['file']} belongs to Nexus mod {mod_id}; requirements pinned"
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-        output.write(f"receipt={receipt_path}\nnexus_contract_ready={str(contract_ready).lower()}\nversion={version}\nasset={destination / asset}\nnexus_ready={str(ready).lower()}\nmod_id={mod_id}\nnotes<<CHAIR_CHANGELOG\n{notes}\nCHAIR_CHANGELOG\n")
+        output.write(f"receipt={receipt_path}\nnexus_contract_ready={str(contract_ready).lower()}\nversion={version}\nasset={destination / asset}\nnexus_ready={str(ready).lower()}\nmod_id={mod_id}\ndescription={description}\nnotes<<CHAIR_CHANGELOG\n{notes}\nCHAIR_CHANGELOG\n")
     print(f"info: {reason}; verified GitHub release {tag}")
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
         summary.write(f"Verified {tag}: ZIP integrity, source bytes, checksum, installation boundaries.\n\nNexus: {reason}.\n\nTarget lookup: {lookup}.\n")
