@@ -87,8 +87,10 @@ GitHub Actions checks Lua syntax, release routing, reproducible packaging and
 archive installation/removal boundaries on pushes and pull requests. The
 `chairmarker-package-Linux` / `chairmarker-package-Windows` artifact contains the ZIP and checksum.
 
-Publishing a GitHub release verifies its uploaded ZIP against the tagged source
-and checksum. As in Palvolve, later Nexus updates use `NEXUS_FILE_GROUP_ID`
+Pushing the tag `vX.Y.Z` on `main` publishes the release: the workflow checks the
+version in README.md and CHANGELOG.md, builds the ZIP, creates the GitHub release,
+verifies the uploaded ZIP against the tagged source and checksum, uploads to Nexus
+and posts to Discord. As in Palvolve, later Nexus updates use `NEXUS_FILE_GROUP_ID`
 (the Files tab's API File ID) and the `NEXUSMODS_API_KEY` organization secret.
 Store the same panel's Unique Mod ID in `NEXUS_MOD_ID` for mod-page changelogs.
 The first Nexus page/file must be created manually. Until those settings exist,

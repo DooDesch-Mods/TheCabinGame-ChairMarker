@@ -31,7 +31,7 @@ class ReleaseRouting(unittest.TestCase):
             release.nexus_target("workflow_dispatch", True, "123", "")
 
     def test_configured_release_and_manual_upload(self):
-        for event in ["release", "workflow_dispatch"]:
+        for event in ["push", "release", "workflow_dispatch"]:
             self.assertTrue(release.nexus_target(event, True, "123", "present")[0])
 
     def test_wrong_file_id_fails(self):
