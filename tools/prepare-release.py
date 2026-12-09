@@ -17,13 +17,15 @@ def resolve_tag(event_tag, input_tag):
         raise ValueError(f"invalid release tag: {tag!r}")
     return tag
 
+AUTOMATIC_EVENTS = {"push", "release"}
+
 def nexus_target(event, requested, file_id, key):
-    if event != "release" and not requested:
+    if event not in AUTOMATIC_EVENTS and not requested:
         return False, "manual run did not request a Nexus upload"
     missing = [name for name, value in [("NEXUS_FILE_GROUP_ID", file_id), ("NEXUSMODS_API_KEY", key)] if not value]
     if missing:
         message = "missing " + ", ".join(missing)
-        if event == "release":
+        if event in AUTOMATIC_EVENTS:
             return False, message
         raise ValueError(f"Nexus upload requested but {message}")
     if not re.fullmatch(r"[0-9]+", file_id):
