@@ -99,7 +99,7 @@ jobs:
           filename: ${{ steps.release.outputs.asset }}
           version: ${{ steps.release.outputs.version }}
           display_name: Cabin Chair Marker ${{ steps.release.outputs.version }}
-          description: ${{ steps.release.outputs.notes }}
+          description: ${{ steps.release.outputs.description }}
           mod_id: ${{ steps.release.outputs.mod_id }}
           changelog: ${{ steps.release.outputs.mod_id && steps.release.outputs.notes || '' }}
           category: main
